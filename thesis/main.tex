@@ -1,19 +1,66 @@
-\documentclass[12pt]{report}
+\documentclass[12pt,a4paper]{report}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{graphicx}
-\usepackage{geometry}
+\usepackage{styles/feualg-thesis}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,maxnames=99,minnames=99,giveninits=true,uniquename=init]{biblatex}
+\addbibresource{bibliography/references.bib}
 
-\title{Thesis Title}
-\author{Your Name}
-\date{\today}
+\input{metadata}
 
 \begin{document}
-\maketitle
-\tableofcontents
+\pagenumbering{roman}
 
-\chapter{Introduction}
+\input{frontmatter/cover}
+\input{frontmatter/title-page}
+\input{frontmatter/declaration}
+
+% Optional sections (uncomment if needed)
+%\input{frontmatter/dedication}
+%\input{frontmatter/acknowledgements}
+
+\input{frontmatter/abstract-pt}
+\input{frontmatter/abstract-en}
+
+\feualgtableofcontents
+\feualglistoffigures
+\feualglistoftables
+\input{frontmatter/abbreviations}
+
+% Optional errata (uncomment if needed)
+%\input{frontmatter/errata}
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introducao}
 \input{chapters/01-introduction}
+
+\chapter{Revisao da literatura}
+\input{chapters/02-literature}
+
+\chapter{Metodologia}
+\input{chapters/03-methodology}
+
+\chapter{Resultados}
+\input{chapters/04-results}
+
+\chapter{Discussao}
+\input{chapters/05-discussion}
+
+\chapter{Conclusoes}
+\input{chapters/06-conclusions}
+
+\clearpage
+\begin{spacing}{1}
+\setlength{\parskip}{0pt}
+\defbibheading{feualgbib}{\chapter*{BIBLIOGRAFIA}\addcontentsline{toc}{chapter}{BIBLIOGRAFIA}}
+\printbibliography[heading=feualgbib]
+\end{spacing}
+
+\feualgappendixsetup
+\input{backmatter/appendices}
+
+\feualgannexsetup
+\input{backmatter/annexes}
 
 \end{document}

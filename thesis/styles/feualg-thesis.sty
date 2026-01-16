@@ -1,0 +1,132 @@
+\ProvidesPackage{styles/feualg-thesis}[2024/01/01 FEUAlg thesis style]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[portuguese]{babel}
+\RequirePackage{mathptmx}
+\RequirePackage{graphicx}
+\RequirePackage[a4paper,left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\RequirePackage{setspace}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\RequirePackage[hang,flushmargin]{footmisc}
+\RequirePackage{amsmath}
+\RequirePackage{chngcntr}
+\RequirePackage{tocloft}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+
+% Line spacing and paragraph spacing
+\onehalfspacing
+% Paragraph gap should be roughly double the line spacing.
+\setlength{\parskip}{\baselineskip}
+
+% Page style: no header, page number in footer (center)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Chapter/section formatting
+\titleformat{\chapter}
+  {\normalfont\bfseries\Large}
+  {\chaptername\ \thechapter.}
+  {1em}
+  {\MakeUppercase}
+\titleformat{\section}
+  {\normalfont\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  {\normalfont\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% Captions and float placement
+\captionsetup{font={small,stretch=1},labelfont=bf}
+\floatstyle{plaintop}
+\restylefloat{table}
+\restylefloat{figure}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\figurename}{Figura}
+
+% Lists (keep compact; line spacing remains controlled by setspace)
+\setlist{itemsep=0pt, topsep=0.5\baselineskip}
+
+% Footnotes: size 9-10, single-spaced
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\renewcommand{\footnotelayout}{\setstretch{1}}
+
+% Equations: consecutive numbering across the document
+\counterwithout{equation}{chapter}
+
+% Figures/tables numbering by chapter
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+
+% Names for lists and bibliography
+\renewcommand{\contentsname}{INDICE GERAL}
+\renewcommand{\listfigurename}{INDICE DE FIGURAS}
+\renewcommand{\listtablename}{INDICE DE TABELAS}
+\renewcommand{\bibname}{BIBLIOGRAFIA}
+
+% Block quote for long citations (>3 lines)
+\newenvironment{feualgblockquote}{
+  \begin{list}{}{\setlength{\leftmargin}{1.5cm}\setlength{\rightmargin}{1.5cm}}
+  \item\relax\singlespacing
+}{\end{list}}
+
+% Optional logo (fallback if file is missing)
+\newcommand{\feualglogo}{%
+  \IfFileExists{\thesisLogoPath}{%
+    \includegraphics[width=0.25\textwidth]{\thesisLogoPath}%
+  }{%
+    \fbox{UAlg-FE Logo}%
+  }%
+}
+
+% Custom TOC/LOF/LOT with "Pagina" header and single spacing
+\makeatletter
+\newcommand{\feualgtitleline}[1]{%
+  \begin{center}\MakeUppercase{#1}\end{center}%
+  \noindent\hfill Pagina\par
+}
+\newcommand{\feualgtableofcontents}{%
+  \clearpage
+  \feualgtitleline{\contentsname}%
+  {\singlespacing\setlength{\parskip}{0pt}\@starttoc{toc}}%
+}
+\newcommand{\feualglistoffigures}{%
+  \clearpage
+  \feualgtitleline{\listfigurename}%
+  \addcontentsline{toc}{chapter}{\listfigurename}%
+  {\singlespacing\setlength{\parskip}{0pt}\@starttoc{lof}}%
+}
+\newcommand{\feualglistoftables}{%
+  \clearpage
+  \feualgtitleline{\listtablename}%
+  \addcontentsline{toc}{chapter}{\listtablename}%
+  {\singlespacing\setlength{\parskip}{0pt}\@starttoc{lot}}%
+}
+\makeatother
+
+% Appendix/annex helpers
+\newcommand{\feualgappendixsetup}{%
+  \appendix
+  \renewcommand{\chaptername}{Apendice}%
+  \renewcommand{\appendixname}{Apendice}%
+  \renewcommand{\thechapter}{\arabic{chapter}}%
+}
+\newcommand{\feualgannexsetup}{%
+  \setcounter{chapter}{0}%
+  \renewcommand{\chaptername}{Anexo}%
+  \renewcommand{\appendixname}{Anexo}%
+  \makeatletter\renewcommand{\@chapapp}{Anexo}\makeatother%
+  \renewcommand{\thechapter}{\Alph{chapter}}%
+}
