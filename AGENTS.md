@@ -11,11 +11,11 @@
 
 ## Thesis Document Rules
 
-[PLACEHOLDER for link to thesis rules document]
+See `docs/THESIS_GUIDELINES.md`.
 
 ## Project Structure
 
-[PLACEHOLDER for project structure guidelines - Link to ARCHITECTURE.md when available]
+See `docs/ARCHITECTURE.md`.
 
 ## Code Style
 
@@ -23,4 +23,5 @@
 
 ## Workflow
 
-[PLACEHOLDER for workflow guidelines]
+See `docs/SETUP.md` for build and local checks.
+[PLACEHOLDER FOR FUTURE WORKFLOW DETAILS]
