@@ -1,6 +1,6 @@
 \documentclass[12pt,a4paper]{report}
 
-\usepackage{styles/feualg-thesis}
+\usepackage{styles/fct-ualg-thesis}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=authoryear,maxnames=99,minnames=99,giveninits=true,uniquename=init]{biblatex}
 \addbibresource{bibliography/references.bib}
@@ -21,9 +21,9 @@
 \input{frontmatter/abstract-pt}
 \input{frontmatter/abstract-en}
 
-\feualgtableofcontents
-\feualglistoffigures
-\feualglistoftables
+\ualgtableofcontents
+\ualglistoffigures
+\ualglistoftables
 \input{frontmatter/abbreviations}
 
 % Optional errata (uncomment if needed)
@@ -53,14 +53,14 @@
 \clearpage
 \begin{spacing}{1}
 \setlength{\parskip}{0pt}
-\defbibheading{feualgbib}{\chapter*{BIBLIOGRAFIA}\addcontentsline{toc}{chapter}{BIBLIOGRAFIA}}
-\printbibliography[heading=feualgbib]
+\defbibheading{ualgbib}{\chapter*{BIBLIOGRAFIA}\addcontentsline{toc}{chapter}{BIBLIOGRAFIA}}
+\printbibliography[heading=ualgbib]
 \end{spacing}
 
-\feualgappendixsetup
+\ualgappendixsetup
 \input{backmatter/appendices}
 
-\feualgannexsetup
+\ualgannexsetup
 \input{backmatter/annexes}
 
 \end{document}

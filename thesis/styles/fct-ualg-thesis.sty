@@ -1,11 +1,11 @@
-\ProvidesPackage{styles/feualg-thesis}[2024/01/01 FEUAlg thesis style]
+\ProvidesPackage{styles/fct-ualg-thesis}[2024/01/01 FCT UAlg thesis style]
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[portuguese]{babel}
 \RequirePackage{mathptmx}
 \RequirePackage{graphicx}
-\RequirePackage[a4paper,left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\RequirePackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
 \RequirePackage{setspace}
 \RequirePackage{titlesec}
 \RequirePackage{fancyhdr}
@@ -77,53 +77,53 @@
 \renewcommand{\bibname}{BIBLIOGRAFIA}
 
 % Block quote for long citations (>3 lines)
-\newenvironment{feualgblockquote}{
+\newenvironment{ualgblockquote}{
   \begin{list}{}{\setlength{\leftmargin}{1.5cm}\setlength{\rightmargin}{1.5cm}}
   \item\relax\singlespacing
 }{\end{list}}
 
 % Optional logo (fallback if file is missing)
-\newcommand{\feualglogo}{%
+\newcommand{\ualglogo}{%
   \IfFileExists{\thesisLogoPath}{%
     \includegraphics[width=0.25\textwidth]{\thesisLogoPath}%
   }{%
-    \fbox{UAlg-FE Logo}%
+    \fbox{UAlg-FCT Logo}%
   }%
 }
 
 % Custom TOC/LOF/LOT with "Pagina" header and single spacing
 \makeatletter
-\newcommand{\feualgtitleline}[1]{%
+\newcommand{\ualgtitleline}[1]{%
   \begin{center}\MakeUppercase{#1}\end{center}%
   \noindent\hfill Pagina\par
 }
-\newcommand{\feualgtableofcontents}{%
+\newcommand{\ualgtableofcontents}{%
   \clearpage
-  \feualgtitleline{\contentsname}%
+  \ualgtitleline{\contentsname}%
   {\singlespacing\setlength{\parskip}{0pt}\@starttoc{toc}}%
 }
-\newcommand{\feualglistoffigures}{%
+\newcommand{\ualglistoffigures}{%
   \clearpage
-  \feualgtitleline{\listfigurename}%
+  \ualgtitleline{\listfigurename}%
   \addcontentsline{toc}{chapter}{\listfigurename}%
   {\singlespacing\setlength{\parskip}{0pt}\@starttoc{lof}}%
 }
-\newcommand{\feualglistoftables}{%
+\newcommand{\ualglistoftables}{%
   \clearpage
-  \feualgtitleline{\listtablename}%
+  \ualgtitleline{\listtablename}%
   \addcontentsline{toc}{chapter}{\listtablename}%
   {\singlespacing\setlength{\parskip}{0pt}\@starttoc{lot}}%
 }
 \makeatother
 
 % Appendix/annex helpers
-\newcommand{\feualgappendixsetup}{%
+\newcommand{\ualgappendixsetup}{%
   \appendix
   \renewcommand{\chaptername}{Apendice}%
   \renewcommand{\appendixname}{Apendice}%
   \renewcommand{\thechapter}{\arabic{chapter}}%
 }
-\newcommand{\feualgannexsetup}{%
+\newcommand{\ualgannexsetup}{%
   \setcounter{chapter}{0}%
   \renewcommand{\chaptername}{Anexo}%
   \renewcommand{\appendixname}{Anexo}%

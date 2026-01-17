@@ -11,7 +11,7 @@ This repo separates thesis sources from code and tooling.
 ## Thesis layout
 - `thesis/main.tex` entry point
 - `thesis/metadata.tex` author/title/degree/advisors/year
-- `thesis/styles/feualg-thesis.sty` formatting rules
+- `thesis/styles/fct-ualg-thesis.sty` formatting rules
 - `thesis/frontmatter/` cover, title page, declarations, lists
 - `thesis/chapters/` main chapters
 - `thesis/backmatter/` appendices and annexes
@@ -25,5 +25,5 @@ This repo separates thesis sources from code and tooling.
 - `code/notebooks/` exploratory work
 
 ## Rules and tooling
-- `docs/THESIS_GUIDELINES.md` extracted FEUAlg requirements
+- `docs/THESIS_GUIDELINES.md` extracted UAlg requirements
 - Build and pre-commit commands live in `docs/SETUP.md`
