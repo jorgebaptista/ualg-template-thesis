@@ -53,8 +53,14 @@
 \floatstyle{plaintop}
 \restylefloat{table}
 \restylefloat{figure}
-\renewcommand{\tablename}{Tabela}
-\renewcommand{\figurename}{Figura}
+\addto\captionsenglish{%
+  \renewcommand{\tablename}{Table}%
+  \renewcommand{\figurename}{Figure}%
+}
+\addto\captionsportuguese{%
+  \renewcommand{\tablename}{Tabela}%
+  \renewcommand{\figurename}{Figura}%
+}
 
 % Lists (keep compact; line spacing remains controlled by setspace)
 \setlist{itemsep=0pt, topsep=0.5\baselineskip}
@@ -93,9 +99,10 @@
 
 % Custom TOC/LOF/LOT with "Pagina" header and single spacing
 \makeatletter
+\newcommand{\ualgpagename}{Pagina}
 \newcommand{\ualgtitleline}[1]{%
   \begin{center}\MakeUppercase{#1}\end{center}%
-  \noindent\hfill Pagina\par
+  \noindent\hfill \ualgpagename\par
 }
 \newcommand{\ualgtableofcontents}{%
   \clearpage
