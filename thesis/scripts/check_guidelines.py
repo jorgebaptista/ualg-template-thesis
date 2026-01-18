@@ -5,24 +5,26 @@ import argparse
 import pathlib
 import re
 import sys
+import unicodedata
 
 
 BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
 FRONTMATTER_DIR = BASE_DIR / "frontmatter"
 
-REQUIRED_DECLARATION_HEADING = "Declaracao de Autoria de Trabalho"
+REQUIRED_DECLARATION_HEADING = "Declara\\c{c}\\~{a}o de autoria de trabalho"
 REQUIRED_DECLARATION_TEXT = (
-    "Declaro ser o(a) autor(a) deste trabalho, que e original e inedito. Autores e trabalhos "
-    "consultados estao devidamente citados no texto e constam da listagem de referencias "
-    "incluida."
+    "Declaro ser o(a) autor(a) deste trabalho, que \\'{e} original e in\\'{e}dito. "
+    "Autores e trabalhos consultados est\\~{a}o devidamente citados no texto e constam da "
+    "listagem de refer\\^{e}ncias inclu\\'{\\i}da."
 )
 REQUIRED_COPYRIGHT_TEXT = (
     "A Universidade do Algarve reserva para si o direito, em conformidade com o disposto "
-    "no Codigo do Direito de Autor e dos Direitos Conexos, de arquivar, reproduzir e "
+    "no C\\'{o}digo do Direito de Autor e dos Direitos Conexos, de arquivar, reproduzir e "
     "publicar a obra, independentemente do meio utilizado, bem como de a divulgar "
-    "atraves de repositorios cientificos e de admitir a sua copia e distribuicao para fins "
-    "meramente educacionais ou de investigacao e nao comerciais, conquanto seja dado o "
-    "devido credito ao autor e editor respetivos."
+    "atrav\\'{e}s de reposit\\'{o}rios cient\\'{\\i}ficos e de admitir a sua c\\'{o}pia e "
+    "distribui\\c{c}\\~{a}o para fins meramente educacionais ou de investiga\\c{c}\\~{a}o "
+    "e n\\~{a}o comerciais, conquanto seja dado o devido cr\\'{e}dito ao autor e editor "
+    "respetivos."
 )
 
 
@@ -37,6 +39,10 @@ def strip_comments(text: str) -> str:
 
 def normalize_space(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_text(text: str) -> str:
+    return unicodedata.normalize("NFC", normalize_space(text))
 
 
 def has_placeholder(text: str) -> bool:
@@ -91,13 +97,13 @@ def check_declaration(errors: list[str]) -> None:
     if not path.exists():
         errors.append("Missing declaration file: thesis/frontmatter/declaration.tex")
         return
-    content = normalize_space(strip_comments(read_text(path)))
+    content = normalize_text(strip_comments(read_text(path)))
     if REQUIRED_DECLARATION_HEADING not in content:
         errors.append("Declaration heading missing: 'Declaracao de Autoria de Trabalho'")
-    required_text = normalize_space(REQUIRED_DECLARATION_TEXT)
+    required_text = normalize_text(REQUIRED_DECLARATION_TEXT)
     if required_text not in content:
         errors.append("Declaration text does not match the required Portuguese statement.")
-    copyright_text = normalize_space(REQUIRED_COPYRIGHT_TEXT)
+    copyright_text = normalize_text(REQUIRED_COPYRIGHT_TEXT)
     if copyright_text not in content:
         errors.append("Copyright statement missing or does not match the required text.")
 
