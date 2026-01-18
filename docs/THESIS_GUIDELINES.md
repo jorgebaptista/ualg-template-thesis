@@ -75,11 +75,16 @@ seja dado o devido cr\'{e}dito ao autor e editor respetivos.
 
 ## Tables, figures, and graphics
 
+- Photographs must be good quality and are designated as figures.
 - Numbered and captioned.
 - Use chapter-based numbering with two numbers (e.g., 3.16).
 - Separate sequences for tables, figures, charts, etc.
 - Place near the text they belong to; use good-quality images.
 - If larger than A4, fold to fit.
+
+## Bibliography
+
+- References must follow internationally adopted norms appropriate to the scientific area.
 
 ## Digital submission
 
