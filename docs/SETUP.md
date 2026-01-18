@@ -17,6 +17,7 @@ Output goes to `thesis/build/main.pdf` (gitignored).
 pip install pre-commit
 pre-commit install
 ```
+
 Requires `chktex` on your PATH.
 
 Guideline checks (optional strict mode):
@@ -50,6 +51,7 @@ English theses still include the required Portuguese sections (Resumo and the >=
 ## Release PDF (manual)
 
 Use the GitHub Actions workflow `Release PDF` to build and publish a release asset:
+
 1) Provide a tag (e.g., `v1.0-submission` or `draft-2024-10-15`).
 2) Optionally set a release name, and mark it as draft/prerelease.
 The workflow builds the PDF and attaches `thesis-<tag>.pdf` to the GitHub release.
