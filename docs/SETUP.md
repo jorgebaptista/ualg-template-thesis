@@ -46,3 +46,10 @@ Set the thesis language in `thesis/metadata.tex`:
 ```
 
 English theses still include the required Portuguese sections (Resumo and the >=1000-word summary). The `*-pt.tex` files are the Portuguese templates used to switch the thesis language to Portuguese.
+
+## Release PDF (manual)
+
+Use the GitHub Actions workflow `Release PDF` to build and publish a release asset:
+1) Provide a tag (e.g., `v1.0-submission` or `draft-2024-10-15`).
+2) Optionally set a release name, and mark it as draft/prerelease.
+The workflow builds the PDF and attaches `thesis-<tag>.pdf` to the GitHub release.
