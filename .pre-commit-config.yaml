@@ -1,0 +1,23 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+  - repo: local
+    hooks:
+      - id: chktex
+        name: chktex (LaTeX linter)
+        entry: chktex -q -n1 -n2 -n3 -n6 -n8
+        language: system
+        types_or: [tex]
+      - id: thesis-guidelines
+        name: thesis guideline checks
+        entry: python thesis/scripts/check_guidelines.py --allow-placeholders
+        language: python
+        pass_filenames: false
+        files: ^thesis/

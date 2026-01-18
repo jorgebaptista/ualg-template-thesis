@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import pathlib
+import re
+import sys
+
+
+BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
+FRONTMATTER_DIR = BASE_DIR / "frontmatter"
+
+REQUIRED_DECLARATION_HEADING = "Declaracao de Autoria de Trabalho"
+REQUIRED_DECLARATION_TEXT = (
+    "Declaro ser o(a) autor(a) deste trabalho, que e original e inedito. Autores e trabalhos "
+    "consultados estao devidamente citados no texto e constam da listagem de referencias "
+    "incluida."
+)
+
+
+def strip_comments(text: str) -> str:
+    lines = []
+    for line in text.splitlines():
+        # Remove unescaped % comments.
+        line = re.sub(r"(?<!\\)%.*", "", line)
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def normalize_space(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def has_placeholder(text: str) -> bool:
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            return True
+    return False
+
+
+def strip_tex(text: str) -> str:
+    text = strip_comments(text)
+    text = re.sub(r"\\textbf\{Keywords:\}.*", " ", text)
+    text = re.sub(r"\\textbf\{Palavras-chave:\}.*", " ", text)
+    text = re.sub(r"\\begin\{[^}]*\}|\\end\{[^}]*\}", " ", text)
+    text = re.sub(r"\\[A-Za-z@]+\*?(?:\[[^\]]*\])?(?:\{[^}]*\})?", " ", text)
+    text = text.replace("{", " ").replace("}", " ")
+    return text
+
+
+def word_count(text: str) -> int:
+    cleaned = strip_tex(text)
+    words = re.findall(r"[\w'-]+", cleaned, re.UNICODE)
+    return len([word for word in words if word.strip()])
+
+
+def keyword_count(text: str, label: str) -> int | None:
+    pattern = rf"\\textbf\{{{re.escape(label)}\}}\s*([^\n]+)"
+    match = re.search(pattern, text)
+    if not match:
+        return None
+    keywords_text = match.group(1)
+    keywords = [item.strip() for item in re.split(r"[;,]", keywords_text) if item.strip()]
+    return len(keywords)
+
+
+def read_text(path: pathlib.Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def thesis_language_is_english(metadata: str) -> bool | None:
+    metadata = strip_comments(metadata)
+    if "\\thesisenglishtrue" in metadata:
+        return True
+    if "\\thesisenglishfalse" in metadata:
+        return False
+    return None
+
+
+def check_declaration(errors: list[str]) -> None:
+    path = FRONTMATTER_DIR / "declaration.tex"
+    if not path.exists():
+        errors.append("Missing declaration file: thesis/frontmatter/declaration.tex")
+        return
+    content = normalize_space(strip_comments(read_text(path)))
+    if REQUIRED_DECLARATION_HEADING not in content:
+        errors.append("Declaration heading missing: 'Declaracao de Autoria de Trabalho'")
+    required_text = normalize_space(REQUIRED_DECLARATION_TEXT)
+    if required_text not in content:
+        errors.append("Declaration text does not match the required Portuguese statement.")
+
+
+def check_abstract(
+    name: str,
+    path: pathlib.Path,
+    max_words: int | None,
+    min_words: int | None,
+    label: str,
+    allow_placeholders: bool,
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    if not path.exists():
+        errors.append(f"Missing {name} file: {path}")
+        return
+    text = read_text(path)
+    if has_placeholder(text):
+        msg = f"{name} contains placeholder text."
+        if allow_placeholders:
+            warnings.append(msg)
+            return
+        errors.append(msg)
+        return
+
+    count = word_count(text)
+    if max_words is not None and count > max_words:
+        errors.append(f"{name} exceeds {max_words} words (found {count}).")
+    if min_words is not None and count < min_words:
+        errors.append(f"{name} is below {min_words} words (found {count}).")
+
+    kw_count = keyword_count(text, label)
+    if kw_count is None:
+        errors.append(f"{name} keywords line not found ({label}).")
+    elif not 4 <= kw_count <= 6:
+        errors.append(f"{name} must have 4 to 6 keywords (found {kw_count}).")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Check thesis guideline constraints for abstracts and declaration."
+    )
+    parser.add_argument(
+        "--allow-placeholders",
+        action="store_true",
+        help="Allow placeholder text in abstracts (warn only).",
+    )
+    args = parser.parse_args()
+
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    metadata_path = BASE_DIR / "metadata.tex"
+    if not metadata_path.exists():
+        errors.append("Missing thesis metadata: thesis/metadata.tex")
+        metadata = ""
+    else:
+        metadata = read_text(metadata_path)
+
+    english_thesis = thesis_language_is_english(metadata)
+    if english_thesis is None:
+        warnings.append("Could not determine thesis language from thesis/metadata.tex.")
+
+    check_declaration(errors)
+
+    check_abstract(
+        name="Resumo (Portuguese abstract)",
+        path=FRONTMATTER_DIR / "abstract-pt.tex",
+        max_words=300,
+        min_words=None,
+        label="Palavras-chave:",
+        allow_placeholders=args.allow_placeholders,
+        errors=errors,
+        warnings=warnings,
+    )
+
+    check_abstract(
+        name="Abstract (English)",
+        path=FRONTMATTER_DIR / "abstract-en.tex",
+        max_words=300,
+        min_words=None,
+        label="Keywords:",
+        allow_placeholders=args.allow_placeholders,
+        errors=errors,
+        warnings=warnings,
+    )
+
+    if english_thesis is True:
+        check_abstract(
+            name="Portuguese summary (>=1000 words)",
+            path=FRONTMATTER_DIR / "abstract-pt-long.tex",
+            max_words=None,
+            min_words=1000,
+            label="Palavras-chave:",
+            allow_placeholders=args.allow_placeholders,
+            errors=errors,
+            warnings=warnings,
+        )
+
+    if warnings:
+        for warning in warnings:
+            print(f"WARNING: {warning}")
+
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        return 1
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
