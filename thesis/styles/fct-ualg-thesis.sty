@@ -10,6 +10,7 @@
 \RequirePackage{titlesec}
 \RequirePackage{fancyhdr}
 \RequirePackage{caption}
+\RequirePackage{etoolbox}
 \RequirePackage{float}
 \RequirePackage{enumitem}
 \RequirePackage[hang,flushmargin]{footmisc}
@@ -67,6 +68,25 @@
 % Footnotes: size 9-10, single-spaced
 \renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
 \renewcommand{\footnotelayout}{\setstretch{1}}
+
+% Track whether figures/tables exist for conditional lists (set via aux on next run)
+\newif\ifualghasfigures
+\newif\ifualghastables
+\makeatletter
+\newcommand{\ualgmarkcaption}{%
+  \ifx\@captype\@undefined\else
+    \ifstrequal{\@captype}{figure}{%
+      \global\ualghasfigurestrue
+      \protected@write\@auxout{}{\string\global\string\ualghasfigurestrue}%
+    }{}%
+    \ifstrequal{\@captype}{table}{%
+      \global\ualghastablestrue
+      \protected@write\@auxout{}{\string\global\string\ualghastablestrue}%
+    }{}%
+  \fi
+}
+\pretocmd{\caption}{\ualgmarkcaption}{}{}
+\makeatother
 
 % Equations: consecutive numbering across the document
 \counterwithout{equation}{chapter}
