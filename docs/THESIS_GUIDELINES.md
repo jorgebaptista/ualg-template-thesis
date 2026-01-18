@@ -1,9 +1,9 @@
-# UAlg FCT Thesis Guidelines (Regulation 114/2023 extract)
+# UAlg FCT Master Thesis Guidelines (Regulation 114/2023 extract)
 
 Source (priority): Regulation 114/2023 (Diario da Republica)
 https://diariodarepublica.pt/dr/detalhe/regulamento/114-2023-206417689
 
-This document is an operational extract of the 2023 regulation only.
+This document is an operational extract of the 2023 regulation only, scoped to a master's thesis.
 
 ## Structure (Annex I)
 
