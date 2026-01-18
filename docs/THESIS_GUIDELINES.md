@@ -11,14 +11,12 @@ If a rule conflicts, Regulation 114/2023 prevails.
 - Cover (required).
 - Title page (required).
 - Authorship declaration and copyright (required; Portuguese text is mandatory).
-- Dedication (optional).
-- Acknowledgements (optional).
-- Resumo in Portuguese, up to 300 words + 4 to 6 keywords.
-- Abstract in English, up to 300 words + 4 to 6 keywords.
+- Dedication and acknowledgements (optional).
+- Resumo in Portuguese: up to 300 words + 4 to 6 keywords.
+- Abstract in English: up to 300 words + 4 to 6 keywords.
 - Portuguese summary of at least 1000 words when the thesis is written in English (separate from the 300-word Resumo).
-- Table of contents.
-- List of figures/tables (when applicable).
-- List of abbreviations/sigla/symbols (when applicable).
+- Indexes as needed (table of contents, list of figures, list of tables).
+- List of abbreviations/siglas/symbols (when applicable).
 - Errata (if needed).
 
 ### Textual section
@@ -64,6 +62,7 @@ Other research models may justify a different structure. When legally possible, 
     "Declaro ser o(a) autor(a) deste trabalho, que e original e inedito. Autores e trabalhos consultados estao devidamente citados no texto e constam da listagem de referencias incluida."
 - The back side must include the copyright statement required by Regulation 114/2023.
 - Digital PDF must not include an autograph signature.
+- See `thesis/frontmatter/declaration.tex` for the exact wording used in the template.
 
 ## Abstracts and keywords
 - Resumo (Portuguese): up to 300 words + 4 to 6 keywords.
@@ -79,12 +78,12 @@ Other research models may justify a different structure. When legally possible, 
 - Margins: at least 2.5 cm on all sides.
 - Font: Times New Roman (or equivalent), size 12.
 - Line spacing: 1.5 in body text; single spacing for footnotes, captions, bibliography, and acknowledgements.
-- Page count reference: about 100 pages for master theses (excluding annexes and bibliography).
+- Page count reference: about 100 pages for master theses and about 250 pages for doctorates (excluding annexes and bibliography).
 - The 2016 guide suggests a larger paragraph spacing; use if it does not conflict with local rules.
 
 ## Pagination
 - Pre-textual pages: roman numerals (lowercase), starting from the cover (cover without visible number).
-- Main text: arabic numerals starting at 1.
+- Main text: arabic numerals starting at 1, bottom center or right.
 - Numbering continues through tables, figures, appendices, and annexes.
 
 ## Chapter organization (2016 guide)

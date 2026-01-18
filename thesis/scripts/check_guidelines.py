@@ -16,6 +16,14 @@ REQUIRED_DECLARATION_TEXT = (
     "consultados estao devidamente citados no texto e constam da listagem de referencias "
     "incluida."
 )
+REQUIRED_COPYRIGHT_TEXT = (
+    "A Universidade do Algarve reserva para si o direito, em conformidade com o disposto "
+    "no Codigo do Direito de Autor e dos Direitos Conexos, de arquivar, reproduzir e "
+    "publicar a obra, independentemente do meio utilizado, bem como de a divulgar "
+    "atraves de repositorios cientificos e de admitir a sua copia e distribuicao para fins "
+    "meramente educacionais ou de investigacao e nao comerciais, conquanto seja dado o "
+    "devido credito ao autor e editor respetivos."
+)
 
 
 def strip_comments(text: str) -> str:
@@ -89,6 +97,9 @@ def check_declaration(errors: list[str]) -> None:
     required_text = normalize_space(REQUIRED_DECLARATION_TEXT)
     if required_text not in content:
         errors.append("Declaration text does not match the required Portuguese statement.")
+    copyright_text = normalize_space(REQUIRED_COPYRIGHT_TEXT)
+    if copyright_text not in content:
+        errors.append("Copyright statement missing or does not match the required text.")
 
 
 def check_abstract(
@@ -96,7 +107,7 @@ def check_abstract(
     path: pathlib.Path,
     max_words: int | None,
     min_words: int | None,
-    label: str,
+    label: str | None,
     allow_placeholders: bool,
     errors: list[str],
     warnings: list[str],
@@ -119,11 +130,12 @@ def check_abstract(
     if min_words is not None and count < min_words:
         errors.append(f"{name} is below {min_words} words (found {count}).")
 
-    kw_count = keyword_count(text, label)
-    if kw_count is None:
-        errors.append(f"{name} keywords line not found ({label}).")
-    elif not 4 <= kw_count <= 6:
-        errors.append(f"{name} must have 4 to 6 keywords (found {kw_count}).")
+    if label is not None:
+        kw_count = keyword_count(text, label)
+        if kw_count is None:
+            errors.append(f"{name} keywords line not found ({label}).")
+        elif not 4 <= kw_count <= 6:
+            errors.append(f"{name} must have 4 to 6 keywords (found {kw_count}).")
 
 
 def main() -> int:
@@ -181,7 +193,7 @@ def main() -> int:
             path=FRONTMATTER_DIR / "abstract-pt-long.tex",
             max_words=None,
             min_words=1000,
-            label="Palavras-chave:",
+            label=None,
             allow_placeholders=args.allow_placeholders,
             errors=errors,
             warnings=warnings,
