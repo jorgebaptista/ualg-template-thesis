@@ -20,6 +20,8 @@
 
 \input{frontmatter/abstract-pt}
 \input{frontmatter/abstract-en}
+% Required for English theses (separate from the 300-word Resumo)
+\input{frontmatter/abstract-pt-long}
 
 \ualgtableofcontents
 \ualglistoffigures
@@ -32,28 +34,28 @@
 \clearpage
 \pagenumbering{arabic}
 
-\chapter{Introducao}
+\chapter{Introduction}
 \input{chapters/01-introduction}
 
-\chapter{Revisao da literatura}
+\chapter{Literature Review}
 \input{chapters/02-literature}
 
-\chapter{Metodologia}
+\chapter{Methodology}
 \input{chapters/03-methodology}
 
-\chapter{Resultados}
+\chapter{Results}
 \input{chapters/04-results}
 
-\chapter{Discussao}
+\chapter{Discussion}
 \input{chapters/05-discussion}
 
-\chapter{Conclusoes}
+\chapter{Conclusions}
 \input{chapters/06-conclusions}
 
 \clearpage
 \begin{spacing}{1}
 \setlength{\parskip}{0pt}
-\defbibheading{ualgbib}{\chapter*{BIBLIOGRAFIA}\addcontentsline{toc}{chapter}{BIBLIOGRAFIA}}
+\defbibheading{ualgbib}{\chapter*{REFERENCES}\addcontentsline{toc}{chapter}{REFERENCES}}
 \printbibliography[heading=ualgbib]
 \end{spacing}
 

@@ -25,5 +25,5 @@ This repo separates thesis sources from code and tooling.
 - `code/notebooks/` exploratory work
 
 ## Rules and tooling
-- `docs/THESIS_GUIDELINES.md` extracted UAlg requirements
+- `docs/THESIS_GUIDELINES.md` UAlg requirements (English)
 - Build and pre-commit commands live in `docs/SETUP.md`

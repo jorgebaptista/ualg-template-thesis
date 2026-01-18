@@ -1,6 +1,6 @@
 # Setup
 
-This repo builds a LaTeX thesis and optionally runs checks locally.
+This repo builds an English LaTeX thesis and optionally runs checks locally.
 
 ## Build (local)
 ```bash
@@ -21,3 +21,4 @@ GitHub Actions builds the PDF and uploads it as an artifact on push/PR.
 
 ## Metadata
 Edit `thesis/metadata.tex` for author, title, degree, advisors, and year.
+See `docs/THESIS_GUIDELINES.md` for language and summary requirements.

@@ -2,7 +2,7 @@
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[portuguese]{babel}
+\RequirePackage[english,portuguese]{babel}
 \RequirePackage{mathptmx}
 \RequirePackage{graphicx}
 \RequirePackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
@@ -23,6 +23,8 @@
 \onehalfspacing
 % Paragraph gap should be roughly double the line spacing.
 \setlength{\parskip}{\baselineskip}
+% Default document language
+\AtBeginDocument{\selectlanguage{english}}
 
 % Page style: no header, page number in footer (center)
 \pagestyle{fancy}
@@ -71,10 +73,10 @@
 \counterwithin{table}{chapter}
 
 % Names for lists and bibliography
-\renewcommand{\contentsname}{INDICE GERAL}
-\renewcommand{\listfigurename}{INDICE DE FIGURAS}
-\renewcommand{\listtablename}{INDICE DE TABELAS}
-\renewcommand{\bibname}{BIBLIOGRAFIA}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\bibname}{REFERENCES}
 
 % Block quote for long citations (>3 lines)
 \newenvironment{ualgblockquote}{
@@ -119,14 +121,14 @@
 % Appendix/annex helpers
 \newcommand{\ualgappendixsetup}{%
   \appendix
-  \renewcommand{\chaptername}{Apendice}%
-  \renewcommand{\appendixname}{Apendice}%
+  \renewcommand{\chaptername}{Appendix}%
+  \renewcommand{\appendixname}{Appendix}%
   \renewcommand{\thechapter}{\arabic{chapter}}%
 }
 \newcommand{\ualgannexsetup}{%
   \setcounter{chapter}{0}%
-  \renewcommand{\chaptername}{Anexo}%
-  \renewcommand{\appendixname}{Anexo}%
-  \makeatletter\renewcommand{\@chapapp}{Anexo}\makeatother%
+  \renewcommand{\chaptername}{Annex}%
+  \renewcommand{\appendixname}{Annex}%
+  \makeatletter\renewcommand{\@chapapp}{Annex}\makeatother%
   \renewcommand{\thechapter}{\Alph{chapter}}%
 }

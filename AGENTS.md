@@ -8,10 +8,11 @@
 4. **Test Execution** - Always run relevant tests and report results (or explain why they could not run)
 5. **Checks** - Run all necessary checks and linters to ensure code quality before finalizing changes
 6. **Documentation** - - (Non thesis) Do not create new documentation files unless absolutely necessary. Instead, update existing documentation to reflect changes.
+7. **Language** - Default to English for docs and template text. The thesis body is in English, but required Portuguese sections must remain Portuguese as mandated by regulation.
 
 ## Thesis Document Rules
 
-See `docs/THESIS_GUIDELINES.md`.
+See `docs/THESIS_GUIDELINES.md` (English).
 
 ## Project Structure
 
