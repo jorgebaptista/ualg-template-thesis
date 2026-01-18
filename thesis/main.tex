@@ -8,32 +8,69 @@
 \input{metadata}
 
 \begin{document}
+\ifthesisenglish
+\selectlanguage{english}
+\else
+\selectlanguage{portuguese}
+\fi
 \pagenumbering{roman}
 
 \input{frontmatter/cover}
+\ifthesisenglish
 \input{frontmatter/title-page}
+\else
+\input{frontmatter/title-page-pt}
+\fi
 \input{frontmatter/declaration}
 
 % Optional sections (uncomment if needed)
+%\ifthesisenglish
 %\input{frontmatter/dedication}
 %\input{frontmatter/acknowledgements}
+%\else
+%\input{frontmatter/dedication-pt}
+%\input{frontmatter/acknowledgements-pt}
+%\fi
 
 \input{frontmatter/abstract-pt}
 \input{frontmatter/abstract-en}
 % Required for English theses (separate from the 300-word Resumo)
+\ifthesisenglish
 \input{frontmatter/abstract-pt-long}
+\fi
+
+\ifthesisenglish
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\bibname}{REFERENCES}
+\else
+\renewcommand{\contentsname}{INDICE GERAL}
+\renewcommand{\listfigurename}{INDICE DE FIGURAS}
+\renewcommand{\listtablename}{INDICE DE TABELAS}
+\renewcommand{\bibname}{BIBLIOGRAFIA}
+\fi
 
 \ualgtableofcontents
 \ualglistoffigures
 \ualglistoftables
+\ifthesisenglish
 \input{frontmatter/abbreviations}
+\else
+\input{frontmatter/abbreviations-pt}
+\fi
 
 % Optional errata (uncomment if needed)
+%\ifthesisenglish
 %\input{frontmatter/errata}
+%\else
+%\input{frontmatter/errata-pt}
+%\fi
 
 \clearpage
 \pagenumbering{arabic}
 
+\ifthesisenglish
 \chapter{Introduction}
 \input{chapters/01-introduction}
 
@@ -51,18 +88,49 @@
 
 \chapter{Conclusions}
 \input{chapters/06-conclusions}
+\else
+\chapter{Introducao}
+\input{chapters/01-introduction-pt}
+
+\chapter{Revisao da Literatura}
+\input{chapters/02-literature-pt}
+
+\chapter{Metodologia}
+\input{chapters/03-methodology-pt}
+
+\chapter{Resultados}
+\input{chapters/04-results-pt}
+
+\chapter{Discussao}
+\input{chapters/05-discussion-pt}
+
+\chapter{Conclusoes}
+\input{chapters/06-conclusions-pt}
+\fi
 
 \clearpage
 \begin{spacing}{1}
 \setlength{\parskip}{0pt}
+\ifthesisenglish
 \defbibheading{ualgbib}{\chapter*{REFERENCES}\addcontentsline{toc}{chapter}{REFERENCES}}
+\else
+\defbibheading{ualgbib}{\chapter*{BIBLIOGRAFIA}\addcontentsline{toc}{chapter}{BIBLIOGRAFIA}}
+\fi
 \printbibliography[heading=ualgbib]
 \end{spacing}
 
+\ifthesisenglish
 \ualgappendixsetup
 \input{backmatter/appendices}
 
 \ualgannexsetup
 \input{backmatter/annexes}
+\else
+\ualgappendixsetuppt
+\input{backmatter/appendices-pt}
+
+\ualgannexsetuppt
+\input{backmatter/annexes-pt}
+\fi
 
 \end{document}

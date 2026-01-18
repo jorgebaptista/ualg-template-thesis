@@ -23,8 +23,6 @@
 \onehalfspacing
 % Paragraph gap should be roughly double the line spacing.
 \setlength{\parskip}{\baselineskip}
-% Default document language
-\AtBeginDocument{\selectlanguage{english}}
 
 % Page style: no header, page number in footer (center)
 \pagestyle{fancy}
@@ -125,10 +123,23 @@
   \renewcommand{\appendixname}{Appendix}%
   \renewcommand{\thechapter}{\arabic{chapter}}%
 }
+\newcommand{\ualgappendixsetuppt}{%
+  \appendix
+  \renewcommand{\chaptername}{Apendice}%
+  \renewcommand{\appendixname}{Apendice}%
+  \renewcommand{\thechapter}{\arabic{chapter}}%
+}
 \newcommand{\ualgannexsetup}{%
   \setcounter{chapter}{0}%
   \renewcommand{\chaptername}{Annex}%
   \renewcommand{\appendixname}{Annex}%
   \makeatletter\renewcommand{\@chapapp}{Annex}\makeatother%
+  \renewcommand{\thechapter}{\Alph{chapter}}%
+}
+\newcommand{\ualgannexsetuppt}{%
+  \setcounter{chapter}{0}%
+  \renewcommand{\chaptername}{Anexo}%
+  \renewcommand{\appendixname}{Anexo}%
+  \makeatletter\renewcommand{\@chapapp}{Anexo}\makeatother%
   \renewcommand{\thechapter}{\Alph{chapter}}%
 }
