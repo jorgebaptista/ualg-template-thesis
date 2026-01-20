@@ -1,9 +1,8 @@
 # Modelo LaTeX para Tese/Dissertação (UAlg) — ualg-thesis-template
 
-[![CI](https://github.com/jorgebaptista/ualg-thesis-template/actions/workflows/ci.yml/badge.svg)](https://github.com/jorgebaptista/ualg-thesis-template/actions/workflows/ci.yml)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-lightgrey.svg)](LICENSE)
 [![LaTeX](https://img.shields.io/badge/Made%20with-LaTeX-1f425f.svg)](https://www.latex-project.org/)
-[![Stars](https://img.shields.io/github/stars/jorgebaptista/ualg-thesis-template?style=social)](https://github.com/jorgebaptista/ualg-thesis-template/stargazers)
+[![Use Template](https://img.shields.io/badge/Use-Template-green)](https://github.com/jorgebaptista/ualg-thesis-template/generate)
 
 **Modelo LaTeX para tese/dissertação de mestrado da Universidade do Algarve (UAlg).**
 ***LaTeX template for Universidade do Algarve (UAlg) master’s thesis/dissertation.***
@@ -13,6 +12,12 @@
 Este template segue as [diretrizes oficiais da FCT UAlg para teses e dissertações](https://diariodarepublica.pt/dr/detalhe/regulamento/114-2023-206417689) (atualmente em vigor desde 2023, [original](https://files.diariodarepublica.pt/2s/2023/01/016000000/0014400170.pdf)). Ver documentação para mais detalhes.
 
 *This template follows the [official FCT UAlg guidelines for theses and dissertations](https://diariodarepublica.pt/dr/detalhe/regulamento/114-2023-206417689) (currently in effect since 2023, [original](https://files.diariodarepublica.pt/2s/2023/01/016000000/0014400170.pdf)). See documentation for more details.*
+
+## Example
+
+Ver [exemplo.pdf](exemplo.pdf) para um exemplo de saída gerada com este template.
+
+*See [example.pdf](example.pdf) for an example output generated with this template.*
 
 ## Docs
 
