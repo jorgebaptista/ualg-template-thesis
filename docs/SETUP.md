@@ -18,6 +18,16 @@ latexmk -pdf -interaction=nonstopmode -file-line-error -outdir=build main.tex
 
 Output goes to `thesis/ptpt/build/main.pdf` (gitignored).
 
+## Select a single template (optional)
+
+```bash
+scripts/select-template.sh en
+# or
+scripts/select-template.sh ptpt
+```
+
+This copies the chosen template into `thesis/selected`. Use `--prune` to remove the other template.
+
 ## Pre-commit (optional)
 
 ```bash
