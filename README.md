@@ -13,11 +13,16 @@ Este template segue as [diretrizes oficiais da FCT UAlg para teses e dissertaç�
 
 *This template follows the [official FCT UAlg guidelines for theses and dissertations](https://diariodarepublica.pt/dr/detalhe/regulamento/114-2023-206417689) (currently in effect since 2023, [original](https://files.diariodarepublica.pt/2s/2023/01/016000000/0014400170.pdf)). See documentation for more details.*
 
-## Example
+## Templates
 
-Ver [exemplo.pdf](exemplo.pdf) para um exemplo de saída gerada com este template.
+- English template: `thesis/en`
+- Portuguese template (PT-PT): `thesis/ptpt`
 
-*See [example.pdf](example.pdf) for an example output generated with this template.*
+## Examples
+
+Ver [exemplo.pdf](exemplo.pdf) para um exemplo gerado com este template (Português).
+
+*See [example.pdf](example.pdf) for an example output generated with this template (English).*
 
 ## Docs
 
@@ -27,7 +32,7 @@ Ver [exemplo.pdf](exemplo.pdf) para um exemplo de saída gerada com este templat
 
 ## Status
 
-Builds the PDF in CI and uploads it as an artifact on each push to `main` branch and on each new release.
+Builds PDFs for both templates in CI and uploads them as artifacts on each push to `main` branch and on each new release.
 
 ## License
 

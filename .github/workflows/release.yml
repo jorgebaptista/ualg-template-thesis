@@ -30,14 +30,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build PDF
+      - name: Build EN PDF
         uses: xu-cheng/latex-action@v3
         with:
-          working_directory: thesis
+          working_directory: thesis/en
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
-      - name: Rename PDF for release
-        run: mv thesis/build/main.pdf thesis/build/thesis-${{ inputs.tag }}.pdf
+      - name: Build PT-PT PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: thesis/ptpt
+          root_file: main.tex
+          args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
+      - name: Rename PDFs for release
+        run: |
+          mv thesis/en/build/main.pdf thesis/en/build/thesis-en-${{ inputs.tag }}.pdf
+          mv thesis/ptpt/build/main.pdf thesis/ptpt/build/thesis-ptpt-${{ inputs.tag }}.pdf
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -46,4 +54,6 @@ jobs:
           prerelease: ${{ inputs.prerelease }}
           draft: ${{ inputs.draft }}
           generate_release_notes: true
-          files: thesis/build/thesis-${{ inputs.tag }}.pdf
+          files: |
+            thesis/en/build/thesis-en-${{ inputs.tag }}.pdf
+            thesis/ptpt/build/thesis-ptpt-${{ inputs.tag }}.pdf

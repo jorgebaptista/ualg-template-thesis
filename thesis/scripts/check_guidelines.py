@@ -8,8 +8,7 @@ import sys
 import unicodedata
 
 
-BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
-FRONTMATTER_DIR = BASE_DIR / "frontmatter"
+DEFAULT_BASE_DIR = pathlib.Path(__file__).resolve().parents[1] / "en"
 
 REQUIRED_DECLARATION_HEADING = "Declara\\c{c}\\~{a}o de autoria de trabalho"
 REQUIRED_DECLARATION_TEXT = (
@@ -92,10 +91,19 @@ def thesis_language_is_english(metadata: str) -> bool | None:
     return None
 
 
-def check_declaration(errors: list[str]) -> None:
-    path = FRONTMATTER_DIR / "declaration.tex"
+def thesis_language_from_root(root: pathlib.Path) -> bool | None:
+    name = root.name.lower()
+    if name in {"en", "english"}:
+        return True
+    if name in {"pt", "ptpt", "portuguese"}:
+        return False
+    return None
+
+
+def check_declaration(frontmatter_dir: pathlib.Path, errors: list[str]) -> None:
+    path = frontmatter_dir / "declaration.tex"
     if not path.exists():
-        errors.append("Missing declaration file: thesis/frontmatter/declaration.tex")
+        errors.append(f"Missing declaration file: {path}")
         return
     content = normalize_text(strip_comments(read_text(path)))
     if REQUIRED_DECLARATION_HEADING not in content:
@@ -149,6 +157,16 @@ def main() -> int:
         description="Check thesis guideline constraints for abstracts and declaration."
     )
     parser.add_argument(
+        "--root",
+        default=str(DEFAULT_BASE_DIR),
+        help="Root folder containing metadata.tex and frontmatter/.",
+    )
+    parser.add_argument(
+        "--language",
+        choices=["en", "pt"],
+        help="Template language (en or pt). Overrides metadata language switch.",
+    )
+    parser.add_argument(
         "--allow-placeholders",
         action="store_true",
         help="Allow placeholder text in abstracts (warn only).",
@@ -158,22 +176,31 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
-    metadata_path = BASE_DIR / "metadata.tex"
+    base_dir = pathlib.Path(args.root).resolve()
+    frontmatter_dir = base_dir / "frontmatter"
+
+    metadata_path = base_dir / "metadata.tex"
     if not metadata_path.exists():
-        errors.append("Missing thesis metadata: thesis/metadata.tex")
+        errors.append(f"Missing thesis metadata: {metadata_path}")
         metadata = ""
     else:
         metadata = read_text(metadata_path)
 
-    english_thesis = thesis_language_is_english(metadata)
-    if english_thesis is None:
-        warnings.append("Could not determine thesis language from thesis/metadata.tex.")
+    english_thesis = None
+    if args.language:
+        english_thesis = args.language == "en"
+    else:
+        english_thesis = thesis_language_is_english(metadata)
+        if english_thesis is None:
+            english_thesis = thesis_language_from_root(base_dir)
+        if english_thesis is None:
+            warnings.append("Could not determine thesis language from metadata or root path.")
 
-    check_declaration(errors)
+    check_declaration(frontmatter_dir, errors)
 
     check_abstract(
         name="Resumo (Portuguese abstract)",
-        path=FRONTMATTER_DIR / "abstract-pt.tex",
+        path=frontmatter_dir / "abstract-pt.tex",
         max_words=300,
         min_words=None,
         label="Palavras-chave:",
@@ -184,7 +211,7 @@ def main() -> int:
 
     check_abstract(
         name="Abstract (English)",
-        path=FRONTMATTER_DIR / "abstract-en.tex",
+        path=frontmatter_dir / "abstract-en.tex",
         max_words=300,
         min_words=None,
         label="Keywords:",
@@ -196,7 +223,7 @@ def main() -> int:
     if english_thesis is True:
         check_abstract(
             name="Portuguese summary (>=1000 words)",
-            path=FRONTMATTER_DIR / "abstract-pt-long.tex",
+            path=frontmatter_dir / "abstract-pt-long.tex",
             max_words=None,
             min_words=1000,
             label=None,

@@ -25,16 +25,19 @@ jobs:
 
   latex:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        template: [en, ptpt]
     steps:
       - uses: actions/checkout@v4
       - name: Build PDF
         uses: xu-cheng/latex-action@v3
         with:
-          working_directory: thesis
+          working_directory: thesis/${{ matrix.template }}
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: thesis-pdf
-          path: thesis/build/main.pdf
+          name: thesis-${{ matrix.template }}-pdf
+          path: thesis/${{ matrix.template }}/build/main.pdf

@@ -208,7 +208,8 @@ __marimo__/
 
 # LaTeX
 out/
-thesis/build/
+thesis/en/build/
+thesis/ptpt/build/
 *.aux
 *.bbl
 *.bcf

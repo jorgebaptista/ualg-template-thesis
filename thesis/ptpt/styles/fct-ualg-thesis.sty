@@ -1,0 +1,171 @@
+\ProvidesPackage{styles/fct-ualg-thesis}[2024/01/01 FCT UAlg thesis style]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[english,portuguese]{babel}
+\RequirePackage{mathptmx}
+\RequirePackage{graphicx}
+\RequirePackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\RequirePackage{setspace}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{etoolbox}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\RequirePackage[hang,flushmargin]{footmisc}
+\RequirePackage{amsmath}
+\RequirePackage{chngcntr}
+\RequirePackage{tocloft}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+
+% Line spacing and paragraph spacing
+\onehalfspacing
+\setlength{\parskip}{0pt}
+
+% Page style: no header, page number in footer (center)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Chapter/section formatting
+\titleformat{\chapter}
+  {\normalfont\bfseries\Large}
+  {\chaptername\ \thechapter.}
+  {1em}
+  {\MakeUppercase}
+\titleformat{\section}
+  {\normalfont\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  {\normalfont\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% Captions and float placement
+\captionsetup{font={small,stretch=1},labelfont=bf}
+\floatstyle{plaintop}
+\restylefloat{table}
+\restylefloat{figure}
+\addto\captionsenglish{%
+  \renewcommand{\tablename}{Table}%
+  \renewcommand{\figurename}{Figure}%
+}
+\addto\captionsportuguese{%
+  \renewcommand{\tablename}{Tabela}%
+  \renewcommand{\figurename}{Figura}%
+}
+
+% Lists (keep compact; line spacing remains controlled by setspace)
+\setlist{itemsep=0pt, topsep=0.5\baselineskip}
+
+% Footnotes: size 9-10, single-spaced
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\renewcommand{\footnotelayout}{\setstretch{1}}
+
+% Track whether figures/tables exist for conditional lists (set via aux on next run)
+\newif\ifualghasfigures
+\newif\ifualghastables
+\makeatletter
+\newcommand{\ualgmarkcaption}{%
+  \ifx\@captype\@undefined\else
+    \ifstrequal{\@captype}{figure}{%
+      \global\ualghasfigurestrue
+      \protected@write\@auxout{}{\string\global\string\ualghasfigurestrue}%
+    }{}%
+    \ifstrequal{\@captype}{table}{%
+      \global\ualghastablestrue
+      \protected@write\@auxout{}{\string\global\string\ualghastablestrue}%
+    }{}%
+  \fi
+}
+\pretocmd{\caption}{\ualgmarkcaption}{}{}
+\makeatother
+
+% Equations: consecutive numbering across the document
+\counterwithout{equation}{chapter}
+
+% Figures/tables numbering by chapter
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+
+% Names for lists and bibliography
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\bibname}{REFERENCES}
+
+% Block quote for long citations (>3 lines)
+\newenvironment{ualgblockquote}{
+  \begin{list}{}{\setlength{\leftmargin}{1.5cm}\setlength{\rightmargin}{1.5cm}}
+  \item\relax\singlespacing
+}{\end{list}}
+
+% Optional logo (fallback if file is missing)
+\newcommand{\ualglogo}{%
+  \IfFileExists{\thesisLogoPath}{%
+    \includegraphics[width=\thesisLogoWidth]{\thesisLogoPath}%
+  }{%
+    \fbox{UAlg-FCT Logo}%
+  }%
+}
+
+% Custom TOC/LOF/LOT with "Pagina" header and single spacing
+\makeatletter
+\newcommand{\ualgpagename}{Pagina}
+\newcommand{\ualgtitleline}[1]{%
+  \begin{center}\MakeUppercase{#1}\end{center}%
+  \noindent\hfill \ualgpagename\par
+}
+\newcommand{\ualgtableofcontents}{%
+  \clearpage
+  \ualgtitleline{\contentsname}%
+  {\singlespacing\setlength{\parskip}{0pt}\@starttoc{toc}}%
+}
+\newcommand{\ualglistoffigures}{%
+  \clearpage
+  \ualgtitleline{\listfigurename}%
+  \addcontentsline{toc}{chapter}{\listfigurename}%
+  {\singlespacing\setlength{\parskip}{0pt}\@starttoc{lof}}%
+}
+\newcommand{\ualglistoftables}{%
+  \clearpage
+  \ualgtitleline{\listtablename}%
+  \addcontentsline{toc}{chapter}{\listtablename}%
+  {\singlespacing\setlength{\parskip}{0pt}\@starttoc{lot}}%
+}
+\makeatother
+
+% Appendix/annex helpers
+\newcommand{\ualgappendixsetup}{%
+  \appendix
+  \renewcommand{\chaptername}{Appendix}%
+  \renewcommand{\appendixname}{Appendix}%
+  \renewcommand{\thechapter}{\arabic{chapter}}%
+}
+\newcommand{\ualgappendixsetuppt}{%
+  \appendix
+  \renewcommand{\chaptername}{Apendice}%
+  \renewcommand{\appendixname}{Apendice}%
+  \renewcommand{\thechapter}{\arabic{chapter}}%
+}
+\newcommand{\ualgannexsetup}{%
+  \setcounter{chapter}{0}%
+  \renewcommand{\chaptername}{Annex}%
+  \renewcommand{\appendixname}{Annex}%
+  \makeatletter\renewcommand{\@chapapp}{Annex}\makeatother%
+  \renewcommand{\thechapter}{\Alph{chapter}}%
+}
+\newcommand{\ualgannexsetuppt}{%
+  \setcounter{chapter}{0}%
+  \renewcommand{\chaptername}{Anexo}%
+  \renewcommand{\appendixname}{Anexo}%
+  \makeatletter\renewcommand{\@chapapp}{Anexo}\makeatother%
+  \renewcommand{\thechapter}{\Alph{chapter}}%
+}

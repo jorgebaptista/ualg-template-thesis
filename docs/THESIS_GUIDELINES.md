@@ -54,7 +54,7 @@ This document is an operational extract of the 2023 regulation only, scoped to a
   - The signature line after the exact text below.
 - The back side must include the copyright statement required by Regulation 114/2023.
 - Digital PDF must not include an autograph signature.
-- See `thesis/frontmatter/declaration.tex` for the exact wording used in the template.
+- See `thesis/en/frontmatter/declaration.tex` or `thesis/ptpt/frontmatter/declaration.tex` for the exact wording used in the templates.
 
 Required statement (Portuguese, per regulation):
 ```tex
