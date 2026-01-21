@@ -15,7 +15,7 @@ repos:
         entry: chktex -q -n1 -n2 -n3 -n6 -n8
         language: system
         types_or: [tex]
-      - id: thesis-guidelines-en
+      - id: thesis-guidelines
         name: thesis guideline checks (EN)
         entry: python thesis/scripts/check_guidelines.py --allow-placeholders --root thesis/en --language en
         language: python

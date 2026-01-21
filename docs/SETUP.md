@@ -21,12 +21,12 @@ Output goes to `thesis/ptpt/build/main.pdf` (gitignored).
 ## Select a single template (optional)
 
 ```bash
-scripts/select-template.sh en
+scripts/select-template.sh en --prune
 # or
-scripts/select-template.sh ptpt
+scripts/select-template.sh ptpt --prune
 ```
 
-This copies the chosen template into `thesis/selected`. Use `--prune` to remove the other template.
+This removes the other template and updates CI/release/pre-commit to only use the selected language.
 
 ## Pre-commit (optional)
 
@@ -62,3 +62,4 @@ Use the GitHub Actions workflow `Release PDF` to build and publish release asset
 1) Provide a tag (e.g., `v1.0-submission` or `draft-2024-10-15`).
 2) Optionally set a release name, and mark it as draft/prerelease.
 The workflow builds the PDFs and attaches `thesis-en-<tag>.pdf` and `thesis-ptpt-<tag>.pdf` to the GitHub release.
+It also attaches Overleaf-ready zips: `ualg-thesis-en-overleaf.zip` and `ualg-thesis-ptpt-overleaf.zip`.

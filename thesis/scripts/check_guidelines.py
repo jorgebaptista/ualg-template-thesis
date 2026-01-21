@@ -100,6 +100,14 @@ def thesis_language_from_root(root: pathlib.Path) -> bool | None:
     return None
 
 
+def thesis_language_from_frontmatter(frontmatter_dir: pathlib.Path) -> bool | None:
+    if (frontmatter_dir / "abstract-pt-long.tex").exists():
+        return True
+    if (frontmatter_dir / "title-page-pt.tex").exists():
+        return False
+    return None
+
+
 def check_declaration(frontmatter_dir: pathlib.Path, errors: list[str]) -> None:
     path = frontmatter_dir / "declaration.tex"
     if not path.exists():
@@ -194,7 +202,11 @@ def main() -> int:
         if english_thesis is None:
             english_thesis = thesis_language_from_root(base_dir)
         if english_thesis is None:
-            warnings.append("Could not determine thesis language from metadata or root path.")
+            english_thesis = thesis_language_from_frontmatter(frontmatter_dir)
+        if english_thesis is None:
+            warnings.append(
+                "Could not determine thesis language from metadata, root path, or frontmatter files."
+            )
 
     check_declaration(frontmatter_dir, errors)
 

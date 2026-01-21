@@ -3,14 +3,13 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: scripts/select-template.sh <en|ptpt> [--dest PATH] [--prune] [--force]
+Usage: scripts/select-template.sh <en|ptpt> [--prune]
 
-Copies thesis/<lang> into a destination folder (default: thesis/selected).
+Selects a single template. With --prune, it deletes the other template and
+updates CI, release, and pre-commit configs to only use the selected language.
 
 Options:
-  --dest PATH  Destination folder for the selected template.
-  --prune      Remove the other template folder after copying.
-  --force      Overwrite destination if it already exists.
+  --prune      Remove the other template folder and update CI/release/pre-commit.
   -h, --help   Show this help.
 EOF
 }
@@ -36,30 +35,12 @@ case "$lang" in
     ;;
 esac
 
-dest="thesis/selected"
 prune="false"
-force="false"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --dest)
-      dest="${2:-}"
-      if [[ -z "$dest" ]]; then
-        echo "--dest requires a path"
-        exit 1
-      fi
-      shift 2
-      ;;
-    --dest=*)
-      dest="${1#*=}"
-      shift
-      ;;
     --prune)
       prune="true"
-      shift
-      ;;
-    --force)
-      force="true"
       shift
       ;;
     -h|--help)
@@ -80,24 +61,148 @@ if [[ ! -d "$src" ]]; then
   exit 1
 fi
 
-if [[ -e "$dest" ]]; then
-  if [[ "$force" == "true" ]]; then
-    rm -rf "$dest"
-  else
-    echo "Destination exists: $dest (use --force to overwrite)"
-    exit 1
-  fi
-fi
-
-mkdir -p "$(dirname "$dest")"
-cp -R "$src" "$dest"
-
 if [[ "$prune" == "true" ]]; then
+  echo "WARNING: removing the other template and updating CI/release/pre-commit."
+  other="thesis/ptpt"
   if [[ "$lang" == "en" ]]; then
-    rm -rf "thesis/ptpt"
+    other="thesis/ptpt"
   else
-    rm -rf "thesis/en"
+    other="thesis/en"
   fi
+  if [[ -d "$other" ]]; then
+    rm -rf "$other"
+  fi
+
+  cat > .github/workflows/ci.yml <<EOF
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install pre-commit
+        run: pip install pre-commit
+      - name: Install chktex
+        run: sudo apt-get update && sudo apt-get install -y chktex
+      - name: Run pre-commit
+        run: pre-commit run --all-files
+
+  latex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: thesis/${lang}
+          root_file: main.tex
+          args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: thesis-${lang}-pdf
+          path: thesis/${lang}/build/main.pdf
+EOF
+
+  cat > .github/workflows/release.yml <<EOF
+name: Release PDF
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g., v1.0-submission)"
+        required: true
+        type: string
+      release_name:
+        description: "Release name (optional)"
+        required: false
+        type: string
+      prerelease:
+        description: "Mark as prerelease"
+        required: false
+        default: false
+        type: boolean
+      draft:
+        description: "Mark as draft"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: thesis/${lang}
+          root_file: main.tex
+          args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
+      - name: Package Overleaf template
+        run: scripts/package-overleaf.sh --force ${lang}
+      - name: Rename PDF for release
+        run: mv thesis/${lang}/build/main.pdf thesis/${lang}/build/thesis-${lang}-\${{ inputs.tag }}.pdf
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: \${{ inputs.tag }}
+          name: \${{ inputs.release_name || inputs.tag }}
+          prerelease: \${{ inputs.prerelease }}
+          draft: \${{ inputs.draft }}
+          generate_release_notes: true
+          files: |
+            thesis/${lang}/build/thesis-${lang}-\${{ inputs.tag }}.pdf
+            dist/ualg-thesis-${lang}-overleaf.zip
+EOF
+
+  lang_label="$lang"
+  lang_arg="$lang"
+  if [[ "$lang" == "ptpt" ]]; then
+    lang_arg="pt"
+  fi
+
+  cat > .pre-commit-config.yaml <<EOF
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+  - repo: local
+    hooks:
+      - id: chktex
+        name: chktex (LaTeX linter)
+        entry: chktex -q -n1 -n2 -n3 -n6 -n8
+        language: system
+        types_or: [tex]
+      - id: thesis-guidelines
+        name: thesis guideline checks (${lang_label})
+        entry: python thesis/scripts/check_guidelines.py --allow-placeholders --root thesis/${lang} --language ${lang_arg}
+        language: python
+        pass_filenames: false
+        files: ^thesis/${lang}/
+EOF
 fi
 
-echo "Selected template copied to $dest"
+echo "Selected template: $src"

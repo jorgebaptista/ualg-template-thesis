@@ -18,7 +18,7 @@ Este template segue as [diretrizes oficiais da FCT UAlg para teses e disserta√ß√
 - English template: `thesis/en`
 - Portuguese template (PT-PT): `thesis/ptpt`
 
-See [setup instructions](docs/SETUP.md) to auto select.
+See [setup instructions](docs/SETUP.md) on how to auto select.
 
 ## Examples
 
