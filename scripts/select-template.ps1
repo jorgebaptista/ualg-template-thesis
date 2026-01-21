@@ -145,9 +145,11 @@ jobs:
           working_directory: thesis/{{LANG}}
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
+      - name: Fix build permissions
+        run: sudo chown -R "\$USER:\$USER" thesis/{{LANG}}/build
       - name: Package Overleaf template
         if: ${{ inputs.include_overleaf }}
-        run: scripts/package-overleaf.sh --force {{LANG}}
+        run: bash scripts/package-overleaf.sh --force {{LANG}}
       - name: Rename PDF for release
         run: mv thesis/{{LANG}}/build/main.pdf thesis/{{LANG}}/build/thesis-{{LANG}}-${{ inputs.tag }}.pdf
       - name: Build release file list

@@ -47,9 +47,11 @@ jobs:
           working_directory: thesis/ptpt
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
+      - name: Fix build permissions
+        run: sudo chown -R "$USER:$USER" thesis/en/build thesis/ptpt/build
       - name: Package Overleaf templates
         if: ${{ inputs.include_overleaf }}
-        run: scripts/package-overleaf.sh --force
+        run: bash scripts/package-overleaf.sh --force
       - name: Rename PDFs for release
         run: |
           mv thesis/en/build/main.pdf thesis/en/build/thesis-en-${{ inputs.tag }}.pdf

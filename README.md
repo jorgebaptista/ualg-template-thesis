@@ -18,9 +18,14 @@ Este template segue as [diretrizes oficiais da FCT UAlg para teses e dissertaç�
 - English template: `thesis/en`
 - Portuguese template (PT-PT): `thesis/ptpt`
 
-See [setup instructions](docs/SETUP.md) on how to auto select.
+Overleaf (latest release assets):
 
-## Examples
+[![Use in Overleaf (EN)](https://img.shields.io/badge/Overleaf-Use%20EN-4AA23C?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/jorgebaptista/ualg-thesis-template/releases/latest/download/ualg-thesis-en-overleaf.zip)
+[![Use in Overleaf (PT-PT)](https://img.shields.io/badge/Overleaf-Use%20PT--PT-4AA23C?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/jorgebaptista/ualg-thesis-template/releases/latest/download/ualg-thesis-ptpt-overleaf.zip)
+
+Make sure the latest release was built with `include_overleaf=true`, otherwise the assets won’t exist.
+
+### Examples
 
 Ver [exemplo.pdf](exemplo.pdf) para um exemplo gerado com este template (Português).
 
