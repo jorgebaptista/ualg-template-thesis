@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: scripts/package-overleaf.sh [en|ptpt|PATH]... [--dest PATH] [--force]
+Usage: scripts/package-overleaf.sh [en|ptpt]... [--dest PATH] [--force]
 
 Creates Overleaf-ready zip packages from thesis templates.
 
@@ -21,10 +21,6 @@ templates=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     en|ptpt)
-      templates+=("thesis/$1")
-      shift
-      ;;
-    thesis/*|*/main.tex|*/metadata.tex)
       templates+=("$1")
       shift
       ;;
@@ -57,15 +53,23 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ ${#templates[@]} -eq 0 ]]; then
-  mapfile -t templates < <(python3 scripts/list-templates.py --format lines --require)
+  if [[ -d "thesis/en" ]]; then
+    templates+=("en")
+  fi
+  if [[ -d "thesis/ptpt" ]]; then
+    templates+=("ptpt")
+  fi
+  if [[ ${#templates[@]} -eq 0 ]]; then
+    echo "No templates found under thesis/"
+    exit 1
+  fi
 fi
 
 mkdir -p "$dest"
 
 package_template() {
-  local src="$1"
-  local name
-  name="$(basename "$src")"
+  local name="$1"
+  local src="thesis/${name}"
   local out="${dest}/ualg-thesis-${name}-overleaf.zip"
 
   if [[ ! -d "$src" ]]; then

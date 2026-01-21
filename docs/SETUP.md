@@ -62,4 +62,4 @@ Use the GitHub Actions workflow `Release PDF` to build and publish release asset
 1) Provide a tag (e.g., `v1.0-submission` or `draft-2024-10-15`).
 2) Optionally set a release name, and mark it as draft/prerelease.
 The workflow builds the PDFs and attaches `thesis-en-<tag>.pdf` and `thesis-ptpt-<tag>.pdf` to the GitHub release.
-It also attaches Overleaf-ready zips: `ualg-thesis-en-overleaf.zip` and `ualg-thesis-ptpt-overleaf.zip`.
+Set `include_overleaf` to `true` to attach Overleaf-ready zips: `ualg-thesis-en-overleaf.zip` and `ualg-thesis-ptpt-overleaf.zip`.

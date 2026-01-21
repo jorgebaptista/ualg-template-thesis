@@ -21,6 +21,11 @@ on:
         required: false
         default: false
         type: boolean
+      include_overleaf:
+        description: "Attach Overleaf-ready zip packages"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -42,10 +47,23 @@ jobs:
           working_directory: thesis/ptpt
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
+      - name: Package Overleaf templates
+        if: ${{ inputs.include_overleaf }}
+        run: scripts/package-overleaf.sh --force
       - name: Rename PDFs for release
         run: |
           mv thesis/en/build/main.pdf thesis/en/build/thesis-en-${{ inputs.tag }}.pdf
           mv thesis/ptpt/build/main.pdf thesis/ptpt/build/thesis-ptpt-${{ inputs.tag }}.pdf
+      - name: Build release file list
+        id: release_files
+        run: |
+          files="thesis/en/build/thesis-en-${{ inputs.tag }}.pdf"$'\n'"thesis/ptpt/build/thesis-ptpt-${{ inputs.tag }}.pdf"
+          if [[ "${{ inputs.include_overleaf }}" == "true" ]]; then
+            files="$files"$'\n'"dist/ualg-thesis-en-overleaf.zip"$'\n'"dist/ualg-thesis-ptpt-overleaf.zip"
+          fi
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$files" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -54,6 +72,4 @@ jobs:
           prerelease: ${{ inputs.prerelease }}
           draft: ${{ inputs.draft }}
           generate_release_notes: true
-          files: |
-            thesis/en/build/thesis-en-${{ inputs.tag }}.pdf
-            thesis/ptpt/build/thesis-ptpt-${{ inputs.tag }}.pdf
+          files: ${{ steps.release_files.outputs.files }}
