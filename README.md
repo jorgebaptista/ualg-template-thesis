@@ -36,7 +36,7 @@ Ver [exemplo.pdf](exemplo.pdf) para um exemplo gerado com este template (Portugu
 
 Builds PDFs for both templates in CI and uploads them as artifacts on each push to `main` branch and on each new release.
 
-Releases include Overleaf-ready zip packages for both templates.
+Releases can include Overleaf-ready zip packages when enabled in the workflow dispatch.
 
 ## License
 

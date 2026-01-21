@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$script_dir/.."
+for _ in 1 2 3 4 5 6; do
+  if [[ -d "$repo_root/.github" || -d "$repo_root/thesis" ]]; then
+    break
+  fi
+  repo_root="$(cd "$repo_root/.." && pwd)"
+done
+cd "$repo_root"
+
 usage() {
   cat <<'EOF'
 Usage: scripts/select-template.sh <en|ptpt> [--prune]
@@ -73,6 +83,8 @@ if [[ "$prune" == "true" ]]; then
     rm -rf "$other"
   fi
 
+  mkdir -p .github/workflows
+
   cat > .github/workflows/ci.yml <<EOF
 name: CI
 
@@ -140,6 +152,11 @@ on:
         required: false
         default: false
         type: boolean
+      include_overleaf:
+        description: "Attach Overleaf-ready zip packages"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -156,9 +173,21 @@ jobs:
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -file-line-error -outdir=build
       - name: Package Overleaf template
+        if: \${{ inputs.include_overleaf }}
         run: scripts/package-overleaf.sh --force ${lang}
       - name: Rename PDF for release
         run: mv thesis/${lang}/build/main.pdf thesis/${lang}/build/thesis-${lang}-\${{ inputs.tag }}.pdf
+      - name: Build release file list
+        id: release_files
+        run: |
+          {
+            echo "files<<EOF"
+            echo "thesis/${lang}/build/thesis-${lang}-\${{ inputs.tag }}.pdf"
+            if [[ "\${{ inputs.include_overleaf }}" == "true" ]]; then
+              echo "dist/ualg-thesis-${lang}-overleaf.zip"
+            fi
+            echo "EOF"
+          } >> "\$GITHUB_OUTPUT"
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -167,9 +196,7 @@ jobs:
           prerelease: \${{ inputs.prerelease }}
           draft: \${{ inputs.draft }}
           generate_release_notes: true
-          files: |
-            thesis/${lang}/build/thesis-${lang}-\${{ inputs.tag }}.pdf
-            dist/ualg-thesis-${lang}-overleaf.zip
+          files: \${{ steps.release_files.outputs.files }}
 EOF
 
   lang_label="$lang"

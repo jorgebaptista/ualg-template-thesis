@@ -20,6 +20,18 @@ Output goes to `thesis/ptpt/build/main.pdf` (gitignored).
 
 ## Select a single template (optional)
 
+macOS (Finder double-click):
+
+1) Double-click `scripts/select-template.command`
+2) Follow the prompts
+
+Windows (Explorer double-click):
+
+1) Double-click `scripts/select-template.cmd`
+2) Follow the prompts
+
+Linux (terminal):
+
 ```bash
 scripts/select-template.sh en --prune
 # or
