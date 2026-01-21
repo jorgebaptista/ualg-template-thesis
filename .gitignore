@@ -211,6 +211,7 @@ out/
 thesis/en/build/
 thesis/ptpt/build/
 thesis/selected/
+dist/
 *.aux
 *.bbl
 *.bcf

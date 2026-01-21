@@ -1,6 +1,6 @@
 # Modelo LaTeX para Tese/Dissertação (UAlg) — ualg-thesis-template
 
-[![License: CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-lightgrey.svg)](LICENSE)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-lightgrey.svg)](LICENSE.md)
 [![LaTeX](https://img.shields.io/badge/Made%20with-LaTeX-1f425f.svg)](https://www.latex-project.org/)
 [![Use Template](https://img.shields.io/badge/Use-Template-green)](https://github.com/jorgebaptista/ualg-thesis-template/generate)
 
@@ -18,6 +18,8 @@ Este template segue as [diretrizes oficiais da FCT UAlg para teses e dissertaç�
 - English template: `thesis/en`
 - Portuguese template (PT-PT): `thesis/ptpt`
 
+See [setup instructions](docs/SETUP.md) to auto select.
+
 ## Examples
 
 Ver [exemplo.pdf](exemplo.pdf) para um exemplo gerado com este template (Português).
@@ -33,6 +35,8 @@ Ver [exemplo.pdf](exemplo.pdf) para um exemplo gerado com este template (Portugu
 ## Status
 
 Builds PDFs for both templates in CI and uploads them as artifacts on each push to `main` branch and on each new release.
+
+Releases include Overleaf-ready zip packages for both templates.
 
 ## License
 
